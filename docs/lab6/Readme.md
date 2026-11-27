@@ -136,7 +136,9 @@ Elastic IP больше не нужен, потому что пользоват�
 
 ## Задание 7. Архитектура и решение
 
-![](images/)
+![](images/18_architecture.drawio.png)
+
+Рисунок 20 - Обновлённая архитектура TimeCapsule после внедрения ALB, Auto Scaling и DynamoDB
 
 ### ADR
 
