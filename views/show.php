@@ -39,26 +39,52 @@ $hasFile = $capsule['file_path'] !== null;
     <h1 style="margin-top:8px"><?= e($capsule['title']) ?></h1>
     <p class="subtitle">Sealed on <?= time_tag($capsule['created_at']) ?> · opened on <?= time_tag($capsule['opened_at']) ?></p>
     <div class="letter"><?= e($capsule['message']) ?></div>
-    <?php if ($capsule['is_public'] && current_user() !== null): ?>
-    <div class="card" style="margin-top: 16px">
-        <h3>Translate message</h3>
 
-        <form method="post" action="/capsules/<?= $id ?>/translate">
+<?php if ($capsule['is_public'] && current_user() !== null): ?>
+    <?php
+    $translationLanguages = [
+        'en' => 'English',
+        'ru' => 'Russian',
+        'ro' => 'Romanian',
+    ];
+    $sourceLanguage = $sourceLanguage ?? 'en';
+    $targetLanguage = $targetLanguage ?? 'ru';
+    ?>
+
+    <section class="translation-panel">
+        <h2>Translate message</h2>
+        <p class="subtitle">
+            Read this capsule in your preferred language.
+        </p>
+
+        <form class="translation-form" method="post"
+              action="/capsules/<?= $id ?>/translate">
+
             <?= csrf_field() ?>
 
-            <label>Source language</label>
-            <select name="source">
-                <option value="en">English</option>
-                <option value="ru">Russian</option>
-                <option value="ro">Romanian</option>
-            </select>
+            <div class="field">
+                <label for="source">Source language</label>
+                <select id="source" name="source">
+                    <?php foreach ($translationLanguages as $code => $name): ?>
+                        <option value="<?= e($code) ?>"
+                            <?= $sourceLanguage === $code ? 'selected' : '' ?>>
+                            <?= e($name) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-            <label>Target language</label>
-            <select name="target">
-                <option value="ru">Russian</option>
-                <option value="ro">Romanian</option>
-                <option value="en">English</option>
-            </select>
+            <div class="field">
+                <label for="target">Target language</label>
+                <select id="target" name="target">
+                    <?php foreach ($translationLanguages as $code => $name): ?>
+                        <option value="<?= e($code) ?>"
+                            <?= $targetLanguage === $code ? 'selected' : '' ?>>
+                            <?= e($name) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
             <button type="submit" class="btn btn-primary">
                 Translate
@@ -66,23 +92,28 @@ $hasFile = $capsule['file_path'] !== null;
         </form>
 
         <?php if (!empty($translation)): ?>
-            <h3>Translated message</h3>
-            <div class="letter"><?= e($translation) ?></div>
+            <div class="translation-result">
+                <h2>Translated message</h2>
+                <p class="subtitle">
+                    <?= e($translationLanguages[$targetLanguage]) ?>
+                </p>
+                <div class="letter"><?= e($translation) ?></div>
+            </div>
         <?php endif; ?>
 
         <?php if (!empty($translationError)): ?>
-            <p style="color: #ff6b6b">
+            <div class="flash flash-error" role="alert">
                 <?= e($translationError) ?>
-            </p>
+            </div>
         <?php endif; ?>
-    </div>
+    </section>
 <?php endif; ?>
-<?php if ($hasFile && capsule_is_image($capsule)): ?>
 
+<?php if ($hasFile && capsule_is_image($capsule)): ?>
     <img class="attachment-image" src="/capsules/<?= $id ?>/file" alt="Attachment: <?= e($capsule['file_name']) ?>">
 <?php endif; ?>
-<?php if ($hasFile || $isOwner): ?>
 
+<?php if ($hasFile || $isOwner): ?>
     <div class="actions">
 <?php if ($hasFile): ?>
       <a class="btn btn-secondary" href="/capsules/<?= $id ?>/file?download=1">

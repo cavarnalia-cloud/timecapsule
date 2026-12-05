@@ -861,3 +861,64 @@ span.flatpickr-weekday {
     transition: none !important;
   }
 }
+
+/* ---------- Amazon Translate ---------- */
+
+.translation-panel {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.translation-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.translation-form .field {
+  margin-bottom: 0;
+}
+
+.translation-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.translation-form .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.translation-result {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.translation-result .letter {
+  margin: 12px 0 0;
+}
+
+.translation-panel .flash {
+  margin: 16px 0 0;
+}
+
+@media (max-width: 520px) {
+  .translation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .translation-form .btn {
+    width: 100%;
+  }
+}
