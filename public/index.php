@@ -26,6 +26,7 @@ $routes = [
     ['GET',  '#^/capsules/new$#',          'capsules_create'],
     ['POST', '#^/capsules$#',              'capsules_store'],
     ['GET',  '#^/capsules/(\d+)$#',        'capsules_show'],
+    ['POST', '#^/capsules/(\d+)/translate$#', 'capsules_translate'],
     ['GET',  '#^/capsules/(\d+)/file$#',   'capsules_file'],
     ['POST', '#^/capsules/(\d+)/delete$#', 'capsules_delete'],
     ['GET',  '#^/wall$#',                  'wall_index'],
