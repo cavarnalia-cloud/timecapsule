@@ -185,5 +185,7 @@ function capsules_translate(string $id): void
         'isOwner' => $isOwner,
         'translation' => $translation,
         'translationError' => $translationError,
+        'sourceLanguage' => in_array($source, $languages, true) ? $source : 'en',
+        'targetLanguage' => in_array($target, $languages, true) ? $target : 'ru',
     ]);
 }
