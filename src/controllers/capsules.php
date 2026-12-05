@@ -137,3 +137,53 @@ function find_visible_capsule(string $id, ?array $user): array
     }
     return $capsule;
 }
+
+function capsules_translate(string $id): void
+{
+    $user = require_user();
+    $capsule = find_visible_capsule($id, $user);
+
+    if (!capsule_is_opened($capsule) || !$capsule['is_public']) {
+        abort(403, 'Only opened public capsules can be translated.');
+    }
+
+    $source = $_POST['source'] ?? '';
+    $target = $_POST['target'] ?? '';
+    $languages = ['en', 'ru', 'ro'];
+
+    $translation = null;
+    $translationError = null;
+
+    if (!in_array($source, $languages, true)
+        || !in_array($target, $languages, true)
+        || $source === $target) {
+        $translationError = 'Choose two different languages.';
+    } elseif (strlen($capsule['message']) > 10000) {
+        $translationError = 'The message is too long for translation.';
+    } else {
+        try {
+            $translation = translate_capsule_message(
+                $capsule['message'],
+                $source,
+                $target
+            );
+        } catch (\Throwable $exception) {
+            error_log('Amazon Translate failed: ' .
+                get_class($exception));
+
+            $translationError =
+                'Translation is temporarily unavailable. Please try again later.';
+        }
+    }
+
+    $isOwner = capsule_is_owner($capsule, $user);
+
+    view('show', [
+        'title' => $capsule['title'],
+        'nav' => $isOwner ? 'home' : 'wall',
+        'capsule' => $capsule,
+        'isOwner' => $isOwner,
+        'translation' => $translation,
+        'translationError' => $translationError,
+    ]);
+}
